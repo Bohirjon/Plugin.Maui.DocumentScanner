@@ -12,7 +12,7 @@ dotnet add package Plugin.Maui.DocumentScanner
 - **Android**: [ML Kit document scanner](https://developers.google.com/ml-kit/vision/doc-scanner) (full scanner UI, auto-crop, filters; models downloaded via Google Play services)
 - **iOS**: [VisionKit](https://developer.apple.com/documentation/visionkit) document camera for scanning, plus Vision document segmentation with a built-in corner editor for cropping already-taken photos
 
-Supports Android API 23+ (Google Play services 23.39+, device RAM 1.7 GB+) and iOS 15+.
+Targets .NET 10 and .NET 11. Supports Android API 23+ (API 24+ on .NET 11; Google Play services 23.39+, device RAM 1.7 GB+) and iOS 15+.
 
 ## Setup
 
