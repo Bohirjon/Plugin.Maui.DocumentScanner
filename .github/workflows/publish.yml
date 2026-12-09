@@ -7,7 +7,7 @@ on:
 
 jobs:
   publish:
-    runs-on: macos-latest
+    runs-on: xcode-27  # .NET 11 iOS needs Xcode 27; macos-latest has 26
     environment: release
     permissions:
       id-token: write     # Required for OIDC token (NuGet trusted publishing)
@@ -16,19 +16,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_27.2.app
+
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '11.0.x'
 
       - name: Install MAUI workloads
         run: dotnet workload install maui-android maui-ios
 
       - name: Install Android SDK
-        run: >
-          dotnet build src/Plugin.Maui.DocumentScanner/Plugin.Maui.DocumentScanner.csproj
-          -f net10.0-android -t:InstallAndroidDependencies
-          -p:AndroidSdkDirectory=$HOME/android-sdk -p:AcceptAndroidSDKLicenses=True
+        run: |
+          for tfm in net10.0-android net11.0-android; do
+            dotnet build src/Plugin.Maui.DocumentScanner/Plugin.Maui.DocumentScanner.csproj \
+              -f $tfm -t:InstallAndroidDependencies \
+              -p:AndroidSdkDirectory=$HOME/android-sdk -p:AcceptAndroidSDKLicenses=True
+          done
 
       - name: Extract version from tag
         id: version

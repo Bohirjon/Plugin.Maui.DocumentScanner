@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — 2026-12-07
+
+### Added
+- .NET 11 targets (`net11.0-android`, `net11.0-ios`) alongside the existing .NET 10 ones. On .NET 11 the Android minimum is API 24, as the .NET 11 Android SDK requires; .NET 10 consumers keep API 23.
+
 ## 0.2.1 — 2026-09-10
 
 ### Fixed
