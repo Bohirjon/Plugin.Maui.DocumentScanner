@@ -9,7 +9,7 @@
 		<RootNamespace>Plugin.Maui.DocumentScanner</RootNamespace>
 
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">23.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' And !$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0-android'))">23.0</SupportedOSPlatformVersion>
 		<!-- .NET 11 Android minimum is API 24 -->
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0-android'))">24.0</SupportedOSPlatformVersion>
 
